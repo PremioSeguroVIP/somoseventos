@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOCHEVIP — Sorteo Suite Presidencial</title>
+  <style>
+    :root {
+      --bg-dark: #140b0e;
+      --bg-card: #1f1016;
+      --gold: #e5b869;
+      --gold-bright: #f5cf87;
+      --text-main: #f7f2f2;
+      --text-muted: #c2b2b8;
+      --border-gold: rgba(229, 184, 105, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #2a121b 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .btn-login {
+      border: 1px solid var(--border-gold);
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: rgba(229, 184, 105, 0.08);
+    }
+
+    /* Main Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 32px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    /* Left Column: Suite Photo */
+    .suite-card {
+      background: var(--bg-card);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .suite-card img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .suite-caption {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .badge-vip {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Right Column: Offer & Form */
+    .offer-box h1 {
+      font-size: 1.9rem;
+      line-height: 1.2;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .offer-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    /* Countdown */
+    .countdown-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .time-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .time-box small {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Form */
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #12090d;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      color: #1a0d12;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .btn-submit:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #8ce99a;
+      display: none;
+    }
+
+    /* Steps */
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .step {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .step strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    /* Activity */
+    .activity-list {
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .activity-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-item strong {
+      color: var(--text-main);
+    }
+
+    /* Footer Trust Badges */
+    footer {
+      margin-top: 36px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .suite-card img {
+        height: 280px;
+      }
+
+      nav a:not(.btn-login) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-name">NOCHEVIP</span>
+        <span class="brand-sub">Sorteos Exclusivos</span>
+      </div>
+      <nav>
+        <a href="#premios">Premios</a>
+        <a href="#como-participar">Cómo participar</a>
+        <a href="#reglas">Reglas</a>
+        <a href="#login" class="btn-login">Login</a>
+      </nav>
+    </header>
+
+    <main class="hero-grid">
+      <!-- Columna izquierda: Foto de la habitación -->
+      <section class="suite-card" id="premios">
+        <img
+          src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=80"
+          alt="Suite presidencial con iluminación cálida"
+        />
+        <div class="suite-caption">
+          <span>Suite Presidencial · Jacuzzi privado</span>
+          <span class="badge-vip">100% Discreto</span>
+        </div>
+      </section>
+
+      <!-- Columna derecha: Oferta, contador y registro -->
+      <section class="offer-box">
+        <h1>¡Gana una escapada romántica en nuestra Suite Presidencial!</h1>
+        <p class="offer-desc">
+          Incluye noche de alojamiento, desayuno en la habitación y botella de espumante.
+        </p>
+
+        <div class="countdown-label">El sorteo cierra en:</div>
+        <div class="countdown">
+          <div class="time-box"><span id="days">02</span><small>Días</small></div>
+          <div class="time-box"><span id="hours">14</span><small>Horas</small></div>
+          <div class="time-box"><span id="minutes">30</span><small>Min</small></div>
+          <div class="time-box"><span id="seconds">15</span><small>Seg</small></div>
+        </div>
+
+        <form class="form-card" id="sorteoForm">
+          <div class="form-header">
+            <span>Participación rápida</span>
+            <span>🔒 100% Confidencial</span>
+          </div>
+          <div class="input-group">
+            <input type="text" id="apodo" placeholder="Nombre o Apodo (ej. Alex R.)" required />
+            <input type="email" id="correo" placeholder="Correo electrónico o WhatsApp" required />
+          </div>
+          <button type="submit" class="btn-submit">¡QUIERO GANAR ESTA NOCHE!</button>
+          <p class="feedback-msg" id="feedback">
+            ¡Listo! Tu participación quedó registrada de forma confidencial.
+          </p>
+        </form>
+
+        <div id="como-participar">
+          <div class="section-title">Cómo participar</div>
+          <div class="steps">
+            <div class="step"><strong>1. Regístrate</strong>Con tu apodo</div>
+            <div class="step"><strong>2. Confirma</strong>Tu enlace o código</div>
+            <div class="step"><strong>3. Disfruta</strong>Tu noche VIP</div>
+          </div>
+        </div>
+
+        <div class="activity-list">
+          <div class="section-title" style="text-align: left; margin-bottom: 8px;">Actividad reciente</div>
+          <div class="activity-item">
+            <span><strong>Valeria M.</strong> participó en el sorteo</span>
+            <span>hace 2 min</span>
+          </div>
+          <div class="activity-item">
+            <span><strong>Andrés G.</strong> participó en el sorteo</span>
+            <span>hace 5 min</span>
+          </div>
+          <div class="activity-item">
+            <span><strong>Camila S.</strong> participó en el sorteo</span>
+            <span>hace 12 min</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="reglas">
+      <span>✔ Sorteo Verificado</span>
+      <span>✔ 100% Discreción y Privacidad</span>
+      <span>✔ Válido solo para mayores de +18</span>
+    </footer>
+  </div>
+
+  <script>
+    // Contador regresivo simple de demostración
+    let totalSeconds = (2 * 86400) + (14 * 3600) + (30 * 60) + 15;
+
+    function updateCountdown() {
+      if (totalSeconds <= 0) return;
+      totalSeconds--;
+
+      const d = Math.floor(totalSeconds / 86400);
+      const h = Math.floor((totalSeconds % 86400) / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+
+    // Simulación de envío del formulario
+    const form = document.getElementById('sorteoForm');
+    const feedback = document.getElementById('feedback');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      feedback.style.display = 'block';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
